@@ -13,6 +13,7 @@
 
     stx = config.lib.theming.sourcePalette;
     bgSteps = mkShadeSteps stx.base00 shadeDiffs.bg;
+    greySteps = mkShadeSteps stx.base05 shadeDiffs.grey;
     fgSteps = mkShadeSteps stx.base05 shadeDiffs.fg;
     accentNames = {
       red = stx.base08;
@@ -30,8 +31,8 @@
         none = "NONE";
         bg = stx.base00;
         fg = stx.base05;
-        base00 = bgSteps."00";
-        base01 = bgSteps."01";
+        base00 = greySteps."00";
+        base01 = greySteps."01";
         base02 = bgSteps."02";
         base03 = bgSteps."03";
         base04 = bgSteps."04";

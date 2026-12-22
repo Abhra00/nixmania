@@ -1,12 +1,12 @@
 {config, ...}: {
   flake.modules.nixos.TR-100-machine = {pkgs, ...}: {
-    users.defaultUserShell = pkgs.fish;
     system.stateVersion = "26.05";
+    users.defaultUserShell = pkgs.fish;
     imports =
       (with config.flake.modules.nixos; [
         # desktop
-        desktop_common-packages
         desktop-shell_noctalia
+        desktop_common-packages
         desktop_sound
         desktop_xkb
         display-manager_noctalia-greeter
@@ -14,9 +14,9 @@
 
         # desktop/theming/*
         theming_defaults
+        theming_extended-palette
         theming_fonts
         theming_launcher-logo
-        theming_extended-palette
         theming_stylix
         theming_system-fonts
         theming_targets
@@ -32,8 +32,8 @@
         cli_comma
         cli_delta
         cli_devenv
-        cli_direnv
         cli_dfetch
+        cli_direnv
         cli_drift
         cli_eza
         cli_fastfetch
@@ -61,12 +61,12 @@
         editor_neovim
 
         # programs/gui/*
-        gui_zen
         gui_ghostty
         gui_mpv
         gui_nautilus
         gui_packages
         gui_zathura
+        gui_zen
 
         # security/*
         security_secureboot
@@ -89,13 +89,13 @@
         # services/rules/*
         rule_igpu
 
-        # storage
-        storage_zfs-rollback
-
         # shell/*
         shell_aliases
         shell_bash
         shell_fish
+
+        # storage
+        storage_zfs-rollback
       ])
       ++ [
         ./_hardware-configuration.nix

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base = {...}: {
+  flake.modules.nixos.base = {config, ...}: {
     nix.settings = {
       auto-optimise-store = true;
       build-dir = "/nix/var/nix/builds";
@@ -7,9 +7,14 @@
       trusted-users = ["root" "@wheel"];
     };
     nix.gc = {
-      automatic = true;
+      automatic = !config.hm.programs.nh.clean.enable;
       dates = "daily";
       options = "--delete-older-than 3d";
+    };
+    nix.optimise = {
+      automatic = true;
+      dates = "daily";
+      persistent = true;
     };
     nixpkgs.config.allowUnfree = true;
     documentation.nixos.enable = false;

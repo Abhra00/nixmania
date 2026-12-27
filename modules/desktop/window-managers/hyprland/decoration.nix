@@ -6,11 +6,14 @@
 
       blur = {
         enabled = true;
-        size = 3;
-        passes = 2;
-        noise = 0.02;
-        vibrancy = 0.3;
-        xray = false;
+        size = 8;
+        passes = 3;
+        noise = 0.0;
+        contrast = 1.0;
+        brightness = 1.0;
+        vibrancy = 0.8;
+        vibrancy_darkness = 0.0;
+        xray = true;
         popups = true;
         new_optimizations = true;
         proportional = true;

@@ -8,8 +8,14 @@
     colors = lib.mapAttrs (_: v: lib.removePrefix "#" v) config.lib.stylix.extended-palette.colors;
     themeName = lib.toUpper (builtins.replaceStrings [" "] ["_"] config.lib.stylix.colors.scheme);
 
+    # base16 slots, keyed b00..b0F so they don't clash with the extended tones
+    base16 = lib.listToAttrs (map (n: {
+      name = "b0${n}";
+      value = config.lib.stylix.colors."base0${n}";
+    }) (lib.stringToCharacters "0123456789ABCDEF"));
+
     hexLines = lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (name: value: "  [${name}]=\"${value}\"") colors
+      lib.mapAttrsToList (name: value: "  [${name}]=\"${value}\"") (colors // base16)
     );
 
     dfetch = pkgs.writeShellApplication {
@@ -30,9 +36,23 @@
         (( pad < 0 )) && pad=0
         lead=$(printf '%*s' "$pad" "")
 
+        # art <color> <text> <color> <text> ...
+        art() {
+          printf '%s' "$lead"
+          while (( $# )); do
+            fg "''${HEX[$1]}"; printf '%s' "$2"; rst
+            shift 2
+          done
+          echo
+        }
+
+        rule() { art base02 '─────────────────────────────────────────────────────'; }
+
         echo
-        fg "''${HEX[blue]}"; printf '%s' "$lead"; printf '${themeName}  \n'; rst
-        fg "''${HEX[magenta]}"; printf '%s' "$lead"; printf 'An extended solarized theme \n\n'; rst
+        art fg ' (\(\       ' red '┏━━━━┓'
+        art fg ' ( ^.^)     ' red '┃京都┃  ' fg '${themeName}'
+        art fg ' o_(")(")   ' red '┗━━━━┛  ' magenta 'おかえりなさい'
+        rule
 
         print_row() {
           local label=$1; shift
@@ -44,22 +64,10 @@
           echo
         }
 
-        print_row "bg/fg" base04 base03 base02 base01 base00 fg base0 base1 base2 base3 base4
-        echo
-
-        for accent in red orange yellow green cyan blue magenta violet; do
-          keys=()
-          for step in 50 100 200 300 400 500 600 700 800 900 950; do
-            keys+=("''${accent}''${step}")
-          done
-          print_row "$accent" "''${keys[@]}"
-        done
-        echo
-
         info_row() {
           local label=$1 value=$2 key=$3
           printf '%s' "$lead"
-          fg "''${HEX[$key]}"; printf '%-11s' "$label"; rst
+          fg "''${HEX[$key]}"; printf '▍%-11s' "$label"; rst
           fg "''${HEX[fg]}"; printf '%s\n' "$value"; rst
         }
 
@@ -88,6 +96,25 @@
         info_row "nix" "${pkgs.nix.version}" cyan
         info_row "shell" "$shell_name" blue
         info_row "uptime" "$uptime_str" magenta
+        rule
+
+        art blue '色 base16'
+        print_row "00-07" b00 b01 b02 b03 b04 b05 b06 b07
+        print_row "08-0F" b08 b09 b0A b0B b0C b0D b0E b0F
+        echo
+
+        art blue '拡張 extended'
+        print_row "tones" base04 base03 base02 base01 base00 fg base0 base1 base2 base3 base4
+        echo
+
+        for accent in red orange yellow green cyan blue magenta violet; do
+          keys=()
+          for step in 50 100 200 300 400 500 600 700 800 900 950; do
+            keys+=("''${accent}''${step}")
+          done
+          print_row "$accent" "''${keys[@]}"
+        done
+        echo
         echo
       '';
     };

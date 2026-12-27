@@ -114,7 +114,7 @@ map_keys({
   { "]q", vim.cmd.cnext, desc = "Next Quickfix" },
 
   -- Formatting
-  { "gQ", "mzgggqG`z<cmd>delmarks z<cr>zz", desc = "Format buffer" },
+  { "<leader>cf", "mzgggqG`z<cmd>delmarks z<cr>zz", desc = "Format buffer" },
 
   -- EOL
   { "<C-l>", "<End>", mode = { "i", "c" } },

@@ -40,7 +40,7 @@ local function lsp_root(buf, path)
   for _, client in ipairs(vim.lsp.get_clients({ bufnr = buf })) do
     local dirs = { client.root_dir }
     for _, folder in ipairs(client.workspace_folders or {}) do
-      dirs[#dirs + 1] = vim.uri_to_fname(folder.uri)
+      dirs[#dirs + 1] = vim.uri.to_fname(folder.uri)
     end
     for _, dir in ipairs(dirs) do
       dir = M.normalize(dir)

@@ -299,18 +299,18 @@ function M.on_attach(client, bufnr)
   if supports("textDocument/documentHighlight") then
     local group = vim.api.nvim_create_augroup("CursorHighlights", { clear = false })
     -- Clear first so re-running on_attach doesn't stack autocmds
-    vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+    vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
 
     vim.api.nvim_create_autocmd({ "CursorHold", "InsertLeave" }, {
       group = group,
       desc = "Highlight references under the cursor",
-      buffer = bufnr,
+      buf = bufnr,
       callback = vim.lsp.buf.document_highlight,
     })
     vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
       group = group,
       desc = "Clear highlight references",
-      buffer = bufnr,
+      buf = bufnr,
       callback = vim.lsp.buf.clear_references,
     })
 
@@ -349,7 +349,7 @@ function M.on_attach(client, bufnr)
 
   if supports("textDocument/inlayHint") then
     local group = vim.api.nvim_create_augroup("ToggleInlayHints", { clear = false })
-    vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+    vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
 
     if vim.g.inlay_hints then
       -- Hints don't show on first load without a short delay
@@ -365,7 +365,7 @@ function M.on_attach(client, bufnr)
     vim.api.nvim_create_autocmd("InsertEnter", {
       group = group,
       desc = "Disable inlay hints in insert mode",
-      buffer = bufnr,
+      buf = bufnr,
       callback = function()
         if vim.g.inlay_hints then
           vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
@@ -376,7 +376,7 @@ function M.on_attach(client, bufnr)
     vim.api.nvim_create_autocmd("InsertLeave", {
       group = group,
       desc = "Enable inlay hints after insert mode",
-      buffer = bufnr,
+      buf = bufnr,
       callback = function()
         if vim.g.inlay_hints then
           vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
@@ -390,7 +390,7 @@ function M.on_attach(client, bufnr)
       {
         "<leader>cl",
         function()
-          local uri = vim.uri_from_bufnr(bufnr)
+          local uri = vim.uri.from_buf(bufnr)
           local argument = { uri = uri }
 
           client:request("workspace/executeCommand", {

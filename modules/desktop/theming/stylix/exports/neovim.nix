@@ -106,9 +106,12 @@
         Cursor                                     = { fg = colors.base03, bg = colors.base0 },
         lCursor                                    = { fg = colors.base03, bg = colors.base00 },
         CursorIM                                   = { fg = colors.base03, bg = colors.base0 },
+        MCursor                                    = { fg = colors.base03, bg = colors.orange500 },
+        MCursorVisual                              = { link = "Visual" },
         CursorColumn                               = { bg = colors.bg_raised },
         CursorLine                                 = { bg = colors.bg_line },
         ComplMatchIns                              = { fg = colors.violet500 },
+        Dimmed                                     = { fg = colors.base01 },
         Directory                                  = { fg = colors.blue500 },
         DiffAdd                                    = { bg = colors.cyan900 },
         DiffChange                                 = { bg = colors.orange950 },
@@ -164,6 +167,7 @@
         SpellRare                                  = { sp = colors.yellow500, undercurl = true },
         StatusLine                                 = { fg = colors.base1, bg = colors.bg_statusline },
         StatusLineNC                               = { fg = colors.base0, bg = colors.bg_statusline_nc },
+        StatusLineRemote                           = { fg = colors.orange500, bg = colors.bg_statusline },
         TabLine                                    = { fg = colors.base0, bg = colors.bg_normal },
         TabLineActive                              = { fg = colors.base4, bg = colors.yellow, bold = true },
         TabLineFill                                = { fg = colors.base0, bg = colors.bg_normal },
@@ -248,8 +252,8 @@
         diffLine                                   = { fg = colors.base01 },
         diffIndexLine                              = { fg = colors.magenta500 },
 
-        -- Yank highlight.
-        YankHighlight                              = { fg = colors.orange500, bg = colors.orange900 },
+        -- Yank and put highlight.
+        TextOpsHighlight                           = { fg = colors.orange500, bg = colors.orange900 },
 
         -- Builtin syntax.
         Comment                                    = { fg = colors.base01, italic = true },

@@ -25,6 +25,7 @@ vim.opt.autoindent = true -- Copy indent from current line
 vim.o.formatexpr = "v:lua.require'conform'.formatexpr()" -- Use conform formatexpr
 vim.g.autoformat = true -- Turn on auto-formatting by default
 vim.g.inlay_hints = false -- Inlay hints off by default (toggle with my ToggleInlayHints command)
+vim.g.diagnostic_signs = false -- Diagnostic signs off by default
 
 -- Search settings
 vim.opt.ignorecase = true -- Case insensitive search
@@ -162,11 +163,13 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 -- Floating cmdline and messages using new ui2 module
+vim.opt.messagesopt:append("maxheight:30,timeout:5000")
+
 require("vim._core.ui2").enable({
   enable = true,
   msg = {
     targets = {
-      [""] = "msg",
+      default = "msg",
       bufwrite = "msg",
       echo = "msg",
       echomsg = "msg",
@@ -195,8 +198,7 @@ require("vim._core.ui2").enable({
       shell_out = "pager",
       verbose = "pager",
     },
-    cmd = { height = 0.3 },
-    msg = { height = 0.3, timeout = 5000 },
+    msg = { height = 0.3 },
   },
 })
 

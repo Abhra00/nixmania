@@ -90,7 +90,7 @@ end
 ---@param client vim.lsp.Client
 M.attach_lightbulb = function(bufnr, client)
   local buf_group_name = lb_name .. tostring(bufnr)
-  if pcall(vim.api.nvim_get_autocmds, { group = buf_group_name, buffer = bufnr }) then
+  if pcall(vim.api.nvim_get_autocmds, { group = buf_group_name, buf = bufnr }) then
     return
   end
 
@@ -98,7 +98,7 @@ M.attach_lightbulb = function(bufnr, client)
   vim.api.nvim_create_autocmd("CursorMoved", {
     group = lb_buf_group,
     desc = "Update lightbulb when moving the cursor in normal/visual mode",
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       update(bufnr, client)
     end,
@@ -107,7 +107,7 @@ M.attach_lightbulb = function(bufnr, client)
   vim.api.nvim_create_autocmd({ "InsertEnter", "BufLeave" }, {
     group = lb_buf_group,
     desc = "Update lightbulb when entering insert mode or leaving the buffer",
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       update_extmark(bufnr, nil)
     end,
@@ -116,7 +116,7 @@ M.attach_lightbulb = function(bufnr, client)
   vim.api.nvim_create_autocmd("LspDetach", {
     group = lb_group,
     desc = "Detach code action lightbulb",
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       pcall(vim.api.nvim_del_augroup_by_name, lb_name .. tostring(bufnr))
     end,

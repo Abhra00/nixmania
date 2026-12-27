@@ -19,12 +19,12 @@ vim.api.nvim_create_autocmd("InsertLeave", {
 -- Show the cursorline in the active window only
 Utils.cursorline.setup()
 
--- Highlight yanked text
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = create_group("HighlightOnYank", {}),
-  desc = "Highlight yanked text",
+-- Highlight yanked and put text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = create_group("HighlightTextOps", {}),
+  desc = "Highlight yanked and put text",
   callback = function()
-    vim.hl.on_yank({ higroup = "YankHighlight", timeout = 150 })
+    vim.hl.hl_op({ higroup = "TextOpsHighlight", timeout = 150 })
   end,
 })
 

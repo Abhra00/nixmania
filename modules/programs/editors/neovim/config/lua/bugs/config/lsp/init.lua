@@ -5,9 +5,9 @@ local function title_case(name)
   return name:sub(1, 1) .. name:sub(2):lower()
 end
 
+local sign_text = {}
 for name, icon in pairs(diagnostic_icons) do
-  local hl = "DiagnosticSign" .. title_case(name)
-  vim.fn.sign_define(hl, { text = icon .. " ", texthl = hl })
+  sign_text[vim.diagnostic.severity[name]] = icon .. " "
 end
 
 vim.diagnostic.config({
@@ -52,7 +52,7 @@ vim.diagnostic.config({
     end,
   },
   -- Severity icons are rendered in the virtual text, so the sign column is disabled
-  signs = false,
+  signs = vim.g.diagnostic_signs and { text = sign_text } or false,
 })
 
 -- Order diagnostics from least to most severe so the most severe one is rendered in full

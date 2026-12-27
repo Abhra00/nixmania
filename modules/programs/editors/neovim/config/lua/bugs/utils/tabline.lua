@@ -188,11 +188,19 @@ function M.setup(opts)
   vim.o.tabline = "%!v:lua.require('bugs.utils.tabline').render()"
   vim.o.showtabline = opts.showtabline or 1
 
-  vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "BufModifiedSet", "TabEnter", "TabNew", "TabClosed" }, {
-    group = vim.api.nvim_create_augroup("CustomTabline", { clear = true }),
-    callback = function()
-      vim.cmd.redrawtabline()
-    end,
+  local group = vim.api.nvim_create_augroup("CustomTabline", { clear = true })
+  local function redraw()
+    vim.cmd.redrawtabline()
+  end
+
+  vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "TabEnter", "TabNew", "TabClosed" }, {
+    group = group,
+    callback = redraw,
+  })
+  vim.api.nvim_create_autocmd("OptionSet", {
+    group = group,
+    pattern = "modified",
+    callback = redraw,
   })
 end
 

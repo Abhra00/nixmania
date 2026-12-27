@@ -18,7 +18,8 @@
       background = colors.bg;
       foreground = colors.fg;
       background-opacity = opacity;
-      background-blur = true;
+      background-opacity-cells = opacity < 1.0;
+      background-blur = opacity < 1.0;
 
       cursor-color = colors.fg;
       cursor-text = colors.bg;

@@ -98,7 +98,6 @@
             DisableAppUpdate = true;
             DisableTelemetry = true;
             DisableFirefoxStudies = true;
-            DisablePocket = true;
             DisableFormHistory = true;
             DisableFeedbackCommands = true;
             DontCheckDefaultBrowser = true;
@@ -119,11 +118,9 @@
             SanitizeOnShutdown = {
               Cache = true;
               Cookies = true;
-              Downloads = true;
               FormData = true;
               History = true;
               Sessions = true;
-              OfflineApps = true;
               SiteSettings = false;
               Locked = true;
             };
@@ -212,12 +209,10 @@
 
             spaces = {
               "Dev" = {
-                id = "43e682a2-53a5-4bbe-a413-8ad0dbe40ac1";
                 position = 1000;
                 icon = "💻";
               };
               "Media" = {
-                id = "c757e460-02e3-4b56-b828-56e9784a61b1";
                 position = 2000;
                 icon = "🎧";
               };
@@ -225,12 +220,10 @@
 
             pins = {
               "GitHub" = {
-                id = "022a2381-f07b-4e0d-b54d-40aaaf9a44a0";
                 url = "https://github.com/Abhra00";
                 position = 101;
               };
               "Nix Packages" = {
-                id = "53f6888c-b693-4acf-abe0-36d5cf3b9725";
                 url = "https://search.nixos.org/packages";
                 position = 102;
               };

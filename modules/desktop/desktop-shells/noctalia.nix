@@ -64,10 +64,11 @@
               {
                 accordion = false;
                 accordion_direction = "end";
+                border_width = 1.0;
                 enabled = true;
                 fill = "surface_container";
                 id = "g1";
-                members = ["recorder" "notifications" "clipboard" "control-center"];
+                members = ["recorder" "color_picker" "notifications" "clipboard" "control-center"];
                 opacity = 1.0;
                 padding = 6.0;
                 radius = 4.0;
@@ -75,6 +76,7 @@
               {
                 accordion = false;
                 accordion_direction = "end";
+                border_width = 1.0;
                 enabled = true;
                 fill = "surface_container";
                 id = "g2";
@@ -335,6 +337,10 @@
 
             brightness = {
               show_label = false;
+            };
+
+            color_picker = {
+              glyph = "drop-circle-filled";
             };
 
             clock = {

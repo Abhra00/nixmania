@@ -1,9 +1,9 @@
 {
   flake.modules.nixos.cli_devenv = {
-    # TEMP: devenv fails to build on nixos-unstable, because nixComponents_git
-    # is Nix 2.35 built against libgit2 2.0. Fixed on nixpkgs master by
-    # https://github.com/NixOS/nixpkgs/pull/607650
-    # Remove this overlay once that PR reaches nixos-unstable.
+    #  WARN: devenv fails to build on nixos-unstable, because nixComponents_git
+    #  is Nix 2.35 built against libgit2 2.0. Fixed on nixpkgs master by
+    #  https://github.com/NixOS/nixpkgs/pull/607650
+    #  Remove this overlay once that PR reaches nixos-unstable.
     nixpkgs.overlays = [
       (_final: prev: {
         devenv = prev.devenv.override {

@@ -41,7 +41,7 @@
 
         (dlg {
           name = "portal-dialogs";
-          match.class = "^xdg-desktop-portal-gtk$";
+          match.class = "^(xdg-desktop-portal-gtk|hyprland-file-picker|hyprland-share-picker)$";
           size = ["monitor_w * 0.55" "monitor_h * 0.65"];
           dim_around = true;
         })

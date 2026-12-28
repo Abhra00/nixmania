@@ -1,6 +1,6 @@
 {config, ...}: {
   flake.modules.nixos.TR-100-machine = {pkgs, ...}: {
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
     users.defaultUserShell = pkgs.fish;
     imports =
       (with config.flake.modules.nixos; [

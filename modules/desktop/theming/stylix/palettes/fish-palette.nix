@@ -22,7 +22,7 @@
         redirection = stx.base0C;
         end = stx.base09;
         error = stx.base08;
-        operator = stx.base0A;
+        operator = stx.base09;
         escape = stx.base0C;
         comment = stx.base04;
         autosuggestion = white;

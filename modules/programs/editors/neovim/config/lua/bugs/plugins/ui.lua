@@ -1,7 +1,5 @@
 -- Import the package manager wrapper functions
 local add = Utils.vim_pack.add
-local collect = Utils.vim_pack.collect
-local flush = Utils.vim_pack.flush
 
 -- Import the needed icons
 local icons = Utils.icons
@@ -9,20 +7,13 @@ local icons = Utils.icons
 -- Import the utilities
 local lualine_utils = Utils.lualine
 
-add({
-  -- Mini.icons: Colored icons used by various plugins
-  {
-    src = "nvim-mini/mini.icons",
-    on_setup = function()
-      local mini_icons = require("mini.icons")
-      mini_icons.setup()
-      mini_icons.mock_nvim_web_devicons()
-    end,
-  },
-})
+-- Adds padding before and after an icon
+local function pad(icon)
+  return " " .. icon .. " "
+end
 
 -- Snacks (ui): Dashboard, notifier, indent guides, scrolling, toggles, and other UI modules
-collect({
+add({
   {
     src = "folke/snacks.nvim",
     opts = {
@@ -142,9 +133,6 @@ collect({
     end,
   },
 })
-
--- Set up Snacks now that all its specs are collected; lualine, configured below, uses Snacks at setup time
-flush()
 
 add({
   -- Lualine: Beautiful statusline
@@ -291,17 +279,24 @@ add({
   {
     src = "rachartier/tiny-cmdline.nvim",
     opts = {
-      width = {
-        value = "40%",
-        min = 30,
-        max = 50,
-      },
-      position = {
-        y = "20%",
-      },
+      width = { value = "40%", min = 40, max = 60 },
+      position = { y = "20%" },
+      native_types = {},
+      native_dialogs = false,
+      stack_dialog = true,
+      replace_prompt = true,
       title = {
-        enabled = true,
-        pos = "center",
+        enabled = false,
+        formats = {
+          { type = ":", pattern = { "^%s*lua%s+", "^%s*lua%s*=", "^%s*=" }, symbol = pad(icons.cmdline.lua) },
+          { type = ":", pattern = "^%s*!", symbol = pad(icons.cmdline.shell) },
+          { type = ":", pattern = "^%s*he?l?p?%s+", symbol = pad(icons.cmdline.help) },
+          { type = "/", symbol = pad(icons.cmdline.search_down) },
+          { type = "?", symbol = pad(icons.cmdline.search_up) },
+          { type = "=", symbol = pad(icons.cmdline.expression) },
+          { type = "@", symbol = pad(icons.cmdline.input) },
+          { symbol = pad(icons.cmdline.command) },
+        },
       },
     },
   },

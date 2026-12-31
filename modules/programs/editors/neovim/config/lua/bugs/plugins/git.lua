@@ -1,6 +1,6 @@
 -- Import the package manager wrapper functions
 local add_on_event = Utils.vim_pack.add_on_event
-local collect = Utils.vim_pack.collect
+local add = Utils.vim_pack.add
 
 -- Import the helper function for setting keymaps
 local map_keys = Utils.map.map_keys
@@ -59,7 +59,7 @@ add_on_event({ "BufReadPre", "BufNewFile" }, {
 })
 
 -- Snacks (git): Lazygit integration and Git browse
-collect({
+add({
   {
     src = "folke/snacks.nvim",
     opts = {

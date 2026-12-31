@@ -692,8 +692,9 @@
 
         -- Tiny cmdline.
         TinyCmdlineNormal                          = { fg = colors.fg, bg = colors.bg_overlay },
-        TinyCmdlineBorder                          = { fg = colors.blue, bg = colors.bg_overlay },
         TinyCmdlineTitle                           = { fg = colors.orange, bg = colors.bg_overlay },
+        TinyCmdlineBorder                          = { fg = colors.blue, bg = colors.bg_overlay },
+        TinyCmdlineSymbol                          = { fg = colors.blue, bg = colors.bg_overlay },
 
         -- Trouble.
         TroubleNormal                              = { link = "NormalFloat" },

@@ -1,5 +1,5 @@
 -- Import the package manager wrapper functions
-local collect = Utils.vim_pack.collect
+local add = Utils.vim_pack.add
 
 -- Import the helper function for setting keymaps
 local map_keys = Utils.map.map_keys
@@ -52,7 +52,7 @@ local function plugin_picker()
 end
 
 -- Snacks (picker): Finder, Git and GitHub pickers, file explorer, and fast file loading
-collect({
+add({
   {
     src = "folke/snacks.nvim",
     opts = {

@@ -172,31 +172,21 @@ local add_on_event = function(event, pattern, plugins)
   })
 end
 
----Add and configure plugins right away.
----
----@param plugins PluginSpec[]
-function M.add(plugins)
-  configure(plugins)
-end
-
 ---@type PluginSpec[]
 local queued = {}
 
----Queue plugin specs without setting them up.
----Specs for the same plugin, even from different files, are merged when flush() runs.
+---Queue plugin specs until load() runs. Specs for the same plugin are merged.
 ---
 ---@param plugins PluginSpec[]
-function M.collect(plugins)
+function M.add(plugins)
   vim.list_extend(queued, plugins)
 end
 
----Add and configure everything queued by collect(), merging specs per plugin.
-function M.flush()
+---Add and configure everything queued by add().
+function M.load()
   local plugins = queued
   queued = {}
-  if #plugins > 0 then
-    configure(plugins)
-  end
+  configure(plugins)
 end
 
 ---Add and configure plugins the first time the event fires.

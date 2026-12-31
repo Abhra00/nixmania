@@ -1,10 +1,13 @@
 -- Require the plugin modules in a unified place
 
+-- Icons: Loaded first, other plugins use them
+require("bugs.plugins.icons")
+
 -- Treesitter
 require("bugs.plugins.treesitter")
 require("bugs.plugins.textobjects")
 
--- Snacks: The following modules only queue their specs; ui merges and sets them up in a single pass
+-- Snacks: Specs spread across these modules and ui are merged
 require("bugs.plugins.picker")
 require("bugs.plugins.terminal")
 require("bugs.plugins.git")
@@ -29,3 +32,6 @@ require("bugs.plugins.formatting")
 
 -- Markdown
 require("bugs.plugins.markdown")
+
+-- Add and set up everything queued above
+Utils.vim_pack.load()

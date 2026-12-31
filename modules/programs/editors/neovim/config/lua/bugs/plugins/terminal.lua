@@ -1,11 +1,11 @@
 -- Import the package manager wrapper functions
-local collect = Utils.vim_pack.collect
+local add = Utils.vim_pack.add
 
 -- Import the helper function for setting keymaps
 local map_keys = Utils.map.map_keys
 
 -- Snacks (terminal): Terminal and scratch buffers
-collect({
+add({
   {
     src = "folke/snacks.nvim",
     on_setup = function()

@@ -80,7 +80,6 @@ vim.opt.backspace = "indent,eol,start" -- Better backspace behavior
 vim.opt.autochdir = false -- Don't auto change directory
 vim.opt.iskeyword:append("-") -- Treat dash as part of word
 vim.opt.path:append("**") -- Include subdirectories in search
-vim.opt.wildignore:append({ "*/node_modules/*" }) -- Ignore node_modules
 vim.opt.mouse = "a" -- Enable mouse support
 vim.opt.mousescroll = "ver:3,hor:0" -- Disable horizontal scrolling
 vim.opt.clipboard:append("unnamedplus") -- Use system clipboard
@@ -128,10 +127,7 @@ vim.opt.splitright = true -- Vertical splits go right
 vim.opt.diffopt:append("followwrap,vertical,context:99")
 
 -- Shortmess settings
-vim.opt.shortmess:append({
-  w = true,
-  s = true,
-})
+vim.opt.shortmess:append("ws")
 
 -- Fill characters
 local arrows = Utils.icons.arrows
@@ -156,7 +152,7 @@ vim.opt.guicursor =
 -- Command-line completion
 vim.opt.wildmenu = true
 vim.opt.wildmode = "longest:full,full"
-vim.opt.wildignore:append({ "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
+vim.opt.wildignore:append("*.o,*.obj,*.pyc,*.class,*.jar,*/node_modules/*")
 
 -- Disable netrw
 vim.g.loaded_netrw = 1
@@ -185,7 +181,6 @@ require("vim._core.ui2").enable({
       completion = "cmd",
       search_cmd = "cmd",
       search_count = "cmd",
-      typed_cmd = "cmd",
       wildlist = "cmd",
 
       emsg = "pager",

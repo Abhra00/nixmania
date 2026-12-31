@@ -100,6 +100,18 @@ M.misc = {
   vertical_bar = "│",
 }
 
+-- Cmdline prompt symbols.
+M.cmdline = {
+  command     = "",
+  lua         = "",
+  shell       = "",
+  help        = "󰮥",
+  search_down = " ",
+  search_up   = " ",
+  expression  = "",
+  input       = "󰥻",
+}
+
 -- Clock icons.
 M.clock_icons = { "󱑊", "󱐿", "󱑀", "󱑁", "󱑂", "󱑃", "󱑄", "󱑅", "󱑆", "󱑇", "󱑈", "󱑉" }
 

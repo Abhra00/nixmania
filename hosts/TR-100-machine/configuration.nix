@@ -16,7 +16,6 @@
         theming_defaults
         theming_extended-palette
         theming_fonts
-        theming_launcher-logo
         theming_stylix
         theming_system-fonts
         theming_targets

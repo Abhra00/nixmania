@@ -51,14 +51,18 @@
           bar.default = {
             contact_shadow = true;
             capsule_radius = 4;
-            capsule_thickness = 0.75;
+            capsule_thickness = 0.76;
             center = ["clock"];
             end = ["tray" "group:g1" "group:g2" "session"];
-            padding = 15;
+            padding = 10;
+            margin_edge = 0;
+            margin_ends = 390;
+            concave_edge_corners = true;
             radius = 4;
-            start = ["launcher" "wallpaper" "workspaces" "media"];
+            start = ["launcher" "workspaces" "media"];
             thickness = 50;
             widget_spacing = 10;
+            capsule_padding = 10;
 
             capsule_group = [
               {
@@ -70,7 +74,7 @@
                 id = "g1";
                 members = ["recorder" "color_picker" "notifications" "clipboard" "control-center"];
                 opacity = 1.0;
-                padding = 6.0;
+                padding = 10.0;
                 radius = 4.0;
               }
               {
@@ -82,7 +86,7 @@
                 id = "g2";
                 members = ["network" "bluetooth" "volume" "brightness" "battery"];
                 opacity = 1.0;
-                padding = 6.0;
+                padding = 10.0;
                 radius = 4.0;
               }
             ];
@@ -348,11 +352,17 @@
             };
 
             launcher = {
-              custom_image = "${config.xdg.dataHome}/stylix/NixOS.svg";
+              capsule = true;
+              capsule_fill = "primary";
+              capsule_padding = 12;
+              color = "on_primary";
+              glyph = "search";
             };
 
             media = {
               capsule = true;
+              max_length = 180;
+              art_size = 16;
             };
 
             network = {
@@ -366,7 +376,7 @@
             session = {
               capsule = true;
               capsule_fill = "error";
-              capsule_padding = 10;
+              capsule_padding = 12;
               color = "on_error";
             };
 

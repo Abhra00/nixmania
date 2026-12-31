@@ -22,6 +22,14 @@
         server_url = "https://calendar.google.com/calendar/ical/en.indian%23holiday%40group.v.calendar.google.com/public/basic.ics"
       '';
     };
+    sops.templates."noctalia-wallhaven.toml" = {
+      owner = username;
+      mode = "0400";
+      content = ''
+        [plugin_settings."noctalia/wallhaven"]
+        api_key = "${config.sops.placeholder.wallhaven_api_key}"
+      '';
+    };
 
     hm = {
       inputs,
@@ -396,6 +404,9 @@
       xdg.configFile."noctalia/calendar.toml".source =
         config.lib.file.mkOutOfStoreSymlink
         osConfig.sops.templates."noctalia-calendar.toml".path;
+      xdg.configFile."noctalia/wallhaven.toml".source =
+        config.lib.file.mkOutOfStoreSymlink
+        osConfig.sops.templates."noctalia-wallhaven.toml".path;
     };
   };
 }

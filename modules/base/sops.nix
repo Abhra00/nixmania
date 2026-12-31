@@ -23,6 +23,7 @@
         ssh_private_key = userSecret;
         ssh_host_ed25519_key = {};
         google_ical_url = userSecret;
+        wallhaven_api_key = userSecret;
       };
     };
   };

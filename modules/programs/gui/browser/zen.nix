@@ -44,14 +44,12 @@
       "media.peerconnection.ice.default_address_only" = true;
       "media.peerconnection.ice.proxy_only_if_behind_proxy" = true;
       "dom.security.https_only_mode_pbm" = true;
-      "dom.private-attribution.submission.enabled" = false;
       "security.mixed_content.block_display_content" = true;
       "security.ssl.require_safe_negotiation" = true;
       "security.pki.crlite_mode" = 2;
       "browser.send_pings" = false;
       "beacon.enabled" = false;
       "identity.fxaccounts.enabled" = false;
-      "webchannel.allowObject.urlWhitelist" = "";
     };
 
     devtools = {
@@ -65,11 +63,10 @@
       "devtools.accessibility.enabled" = true;
       "devtools.inspector.showAllAnonymousContent" = true;
       "devtools.netmonitor.persistlog" = true;
-      "devtools.netmonitor.responseBodyLimit" = 10485760;
+      "devtools.netmonitor.bodyLimit" = 10485760;
       "devtools.webconsole.persistlog" = true;
       "devtools.webconsole.timestampMessages" = true;
       "devtools.webconsole.input.editor" = true;
-      "devtools.webconsole.input.context" = true;
       "devtools.debugger.map-scopes-enabled" = true;
       "devtools.debugger.features.async-live-stacks" = true;
       "devtools.debugger.ui.editor-wrapping" = true;

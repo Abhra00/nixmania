@@ -291,11 +291,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798731444,
-        "narHash": "sha256-b3CASw+sWsGeKP6mTHA8inxEccam/EvYhOZKNkNM2VY=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3937f3e4b262562ba6761f67d5e5048bfad845c1",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
         "type": "github"
       },
       "original": {
@@ -795,11 +795,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798462309,
-        "narHash": "sha256-HdhyYSxLeT6eNTXZYVec0yK1mMUg0WnhlzJ4uCCqTj8=",
+        "lastModified": 1798762619,
+        "narHash": "sha256-QIIKPyLeWO68e/15SQ6p9dwXqRqosHpdAZXg3mZ2hPY=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "1da7c408fbd34a815b65dc43bbe3d7e399c6338e",
+        "rev": "232ae079548e116cb886b84da1b94269efce79ac",
         "type": "github"
       },
       "original": {
@@ -881,11 +881,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798339969,
-        "narHash": "sha256-0UTJUpWR2GOViWwFsprpL1rl1+ONDNeGpOJNpcy3iz4=",
+        "lastModified": 1798733819,
+        "narHash": "sha256-GBnBanIEbhQ5XKaqnkjMZzahig8l35h6ueVY1xz8HpU=",
         "owner": "Abhra00",
         "repo": "PlemolJP-Console-Symbols",
-        "rev": "2c01b614c67f712a77e9f9f6b223be73b0aed96e",
+        "rev": "1128524365dd07fecbf1b8412f7595cb5598b117",
         "type": "github"
       },
       "original": {

@@ -245,6 +245,8 @@
           plugin_settings."noctalia/screen_recorder" = {
             copy_to_clipboard = true;
             filename_pattern = "Recording_%Y%m%d_%H%M%S";
+            video_codec = "hevc";
+            video_qp = 23;
           };
 
           plugins = {
